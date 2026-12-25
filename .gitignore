@@ -1,0 +1,24 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.vs/
+.vscode/
+.cursor/
+.trae/
+*.user
+*.suo
+*.lnk
+*.log
+*.pyproj
+*.sln
+# 运行数据与备份
+BusinessLogs/
+PLCLogs/
+visualLogs/
+scaraLogs/
+SingleActionLogs/
+filmLogs/
+PrinterLogs/
+ProcessExecutorLogs/
+data/

@@ -1,0 +1,280 @@
+# 软件信息
+Information:
+  hardwareversion: '1.0'
+  softwareversion: '2.0.5-20250119'
+
+# 上位机
+tcpServer:
+  #host: 192.168.3.255
+  host: 127.0.0.1
+  port: 3001
+  heartbeat: 10
+
+# 相机ID
+camera:
+  id: ['207000152618','207000152625','207000152632','207000152632','207000152632']
+  laser_power: 360  # 深度相机发射器功率，初始化后写入 rs.option.laser_power
+  auto_exposure:
+    color: true  # 彩色传感器自动曝光开关，true=开启
+    depth: true  # 深度传感器自动曝光开关，true=开启
+  depth_post_process:
+    enabled: true  # 深度后处理总开关，true=在采集链路中启用补洞滤波
+    spatial: true  # 空间滤波，平滑局部噪声并辅助填补小孔洞
+    temporal: true  # 时间滤波，利用相邻帧稳定深度结果
+    hole_filling: false  # 孔洞填充滤波，补齐零深度或稀疏区域
+    spatial_magnitude: 2  # 空间滤波强度，值越大平滑越明显
+    spatial_smooth_alpha: 0.5  # 空间滤波平滑系数，范围通常为0-1
+    spatial_smooth_delta: 20  # 空间滤波深度边缘保留阈值
+    temporal_smooth_alpha: 0.4  # 时间滤波平滑系数，值越大越依赖历史帧
+    temporal_smooth_delta: 20  # 时间滤波允许的深度变化阈值
+    hole_filling_mode: 1  # 孔洞填充模式，1为折中补洞策略
+  position_consistency:
+    xy_tolerance_mm: 15  # 多帧结果 x/y 方向最大允许偏差（mm）
+    z_tolerance_mm: 20  # 多帧结果 z 方向最大允许偏差（mm）
+  # 每个相机的特定配置
+  pallet_center:
+    GRAB_PVC:
+      x_min: -300    # X轴最小值 (mm)
+      x_max: 300     # X轴最大值 (mm)
+      y_min: -60    # Y轴最小值 (mm)
+      y_max: 60     # Y轴最大值 (mm)
+      z_min: 250     # Z轴最小值/深度 (mm)
+      z_max: 950    # Z轴最大值/深度 (mm)
+      pvc_diameter_min: 45    # PVC管最小直径 (mm)
+      pvc_diameter_max: 75    # PVC管最大直径 (mm)
+    LOCATE_CORE:
+      x_min: -150
+      x_max: 0
+      y_min: -50
+      y_max: 50
+      z_min: 300
+      z_max: 400
+      core_diameter_min: 20   # 棒芯最小直径 (mm)
+      core_diameter_max: 40   # 棒芯最大直径 (mm)
+    LOCATE_CORE_RIGHT:
+      x_min: -38
+      x_max: 60
+      y_min: -30
+      y_max: 30
+      z_min: 300
+      z_max: 400
+      core_diameter_min: 20   # 棒芯最小直径 (mm)
+      core_diameter_max: 40   # 棒芯最大直径 (mm)
+    ROLL_DIAMETER:
+      x_min: -400    # X轴最小值 (mm)
+      x_max: 800     # X轴最大值 (mm)
+      y_min: -500    # Y轴最小值 (mm)
+      y_max: 500     # Y轴最大值 (mm)
+      z_min: 200     # Z轴最小值/深度 (mm)
+      z_max: 800     # Z轴最大值/深度 (mm)
+      roll_diameter_min: 80   # 布捆最小直径 (mm)
+      roll_diameter_max: 400   # 布捆最大直径 (mm)
+      roi_count: 15            # 窄长条ROI数量
+      roi_width: 40            # 每个ROI的像素宽度
+      roi_y_start: 50         # ROI起始Y坐标（像素）
+      roi_y_end: 670           # ROI结束Y坐标（像素）
+      depth_tolerance: 80      # 深度容差范围（mm），用于统计滤波
+    CONVEYOR_GRAB:
+      x_min: -1150    # X轴最小值 (mm)
+      x_max: 1100     # X轴最大值 (mm)
+      x_min_mid: -220    # X轴最小值 (mm)
+      x_max_mid: 220     # X轴最大值 (mm)
+      y_min: -180    # Y轴最小值 (mm)
+      y_max: 400     # Y轴最大值 (mm)
+      z_min: 1000     # Z轴最小值/深度 (mm)
+      z_max: 1550    # Z轴最大值/深度 (mm)
+      roll_diameter_min: 30   # 布捆最小直径 (mm)
+      roll_diameter_max: 400   # 布捆最大直径 (mm)
+      roi_count: 15            # 窄长条ROI数量
+      roi_width: 40            # 每个ROI的像素宽度
+      roi_y_start: 316          # ROI起始Y坐标（像素）
+      roi_y_end: 453           # ROI结束Y坐标（像素）
+      conveyor_depth: 1560      # 流水线设定深度值（mm）
+    PVC_PALLET:
+      # XYZ空间范围
+      x_min: -500    # X轴最小值 (mm)
+      x_max: 500     # X轴最大值 (mm)
+      y_min: -300    # Y轴最小值 (mm)
+      y_max: 300     # Y轴最大值 (mm)
+
+      # 立柱端面检测参数
+      z_min: 330              # 立柱深度最小值 (mm)
+      z_max: 370             # 立柱深度最大值 (mm)
+      pillar_size_min: 80     # 立柱端面最小像素尺寸
+      pillar_size_max: 150    # 立柱端面最大像素尺寸
+      pillar_aspect_ratio: 0.65 # 正方形判定长宽比
+
+      # 立柱检测增强参数（新增）
+      pillar_y_min_ratio: 0.1    # 立柱最小Y坐标比例（图像高度的10%）
+      pillar_y_max_ratio: 0.7    # 立柱最大Y坐标比例（图像高度的70%）
+      pillar_area_min: 5000      # 立柱最小面积（像素）
+      pillar_area_max: 50000      # 立柱最大面积（像素）
+      pillar_depth_diff_max: 20 # 两立柱最大深度差异（mm）
+
+      # 托盘底板检测参数
+      base_z_min: 1200        # 底板深度最小值 (mm)
+      base_z_max: 1300        # 底板深度最大值 (mm)
+      base_edge_threshold: 50  # 边缘检测阈值
+
+      # 直线检测参数（优化调整）
+      hough_threshold: 30      # 霍夫变换累加器阈值（从50降低到30，提高检测率）
+      min_line_length: 250      # 最小线段长度（从100降低到80）
+      max_line_gap: 200         # 最大间隙（从20增加到30）
+      perpendicular_tolerance: 1 # 垂直角度容差(度)
+
+      # 调试模式（新增）
+      debug_mode: false        # 是否显示中间结果（开发调试时设为true）
+
+      # 黑色色块检测参数（新增）
+      enable_color_filter: true   # 是否启用颜色过滤
+      black_v_max: 50             # 黑色最大亮度值(V值) 0-255
+      black_min_area: 1000        # 黑色区域最小面积
+      color_morph_kernel: 2       # 形态学操作核大小
+    FINISHED_PALLET:
+      x_min: -1300    # X轴最小值 (mm)
+      x_max: 1300     # X轴最大值 (mm)
+      y_min: -300    # Y轴最小值 (mm)
+      y_max: 300     # Y轴最大值 (mm)
+    BUFFER_PALLET:
+      x_min: -800    # X轴最小值 (mm)
+      x_max: 800     # X轴最大值 (mm)
+      y_min: -300    # Y轴最小值 (mm)
+      y_max: 300     # Y轴最大值 (mm)
+    FINISHED_PLACEMENT:
+      x_min: -1050    # X轴最小值 (mm)
+      x_max: 1050     # X轴最大值 (mm)
+      y_min: -600    # Y轴最小值 (mm)
+      y_max: 600     # Y轴最大值 (mm)
+      z_min: 2300     # Z轴最小值/深度 (mm)
+      z_max: 1000    # Z轴最大值/深度 (mm)
+    BUFFER_PLACEMENT:
+      x_min: -250    # X轴最小值 (mm)
+      x_max: 250     # X轴最大值 (mm)
+      y_min: -140    # Y轴最小值 (mm)
+      y_max: 140     # Y轴最大值 (mm)
+      z_min: 800     # Z轴最小值/深度 (mm) 由相机到黄色胶带的高度决定
+      pla_z_min: 1000     # 放置位Z轴最小值/深度 (mm) #放置位置高度配置
+      z_max: 2000    # Z轴最大值/深度 (mm)
+    PARTITION_GAP:
+      x_min: -800    # X轴最小值 (mm)
+      x_max: 800     # X轴最大值 (mm)
+      y_min: -1000    # Y轴最小值 (mm)
+      y_max: 1000     # Y轴最大值 (mm)
+      z_min: 750     # Z轴最小值/深度 (mm)
+      z_max: 850     # Z轴最大值/深度 (mm)
+    BUNDLING_PVC:
+      x_min: -800
+      x_max: 800
+      y_min: -600
+      y_max: 600
+      min_mask_area: 200
+      enable_diameter_filter: true
+      pvc_diameter_target: 60
+      pvc_diameter_tolerance: 15
+      conf_threshold: 0.25
+      iou_threshold: 0.45
+      edge_consistency_tolerance_px: 12
+      bundle_surface_distance: 800
+      pvc_radius: 30
+# 任务参数配置
+taskParams:
+  BOX:
+    Number: '1'
+    length: 333
+    width: 220
+    height: 130
+  QR:
+    qrID: '2'
+  PLACEMENT:
+    length: 580
+    width: 360
+    height: 280
+  STEEL_PALLET: {}
+  WOODEN_PALLET: {}
+  STACKING_DISTANCE: {}
+  BUFFER_PLACEMENT:
+    diameter: 250
+  FINISHED_PLACEMENT:
+    diameter: 250
+  LOCATE_CORE:
+    lr: 1
+  BUNDLING_PVC:
+    diameter: 250
+
+# 调试配置
+DEBUG: 1
+DEBUG_SHOW_IMG: True  # CV2 图像显示开关  False
+ENABLE_GUI: True      # GUI 界面开关  False
+
+# ========== 胚布码垛任务参数 ==========
+
+# 成品托盘识别参数
+finished_pallet:
+  min_line_length_ratio: 0.67  # 最小直线长度比例（2/3）
+  max_angle_diff: 5.0          # 最大角度差（度）
+  pallet_width: 1400           # 托盘宽度（mm）
+  pallet_length: 2100          # 托盘长度（mm）
+  contour_distance_threshold: 50  # 轮廓到边缘线最大距离（mm）
+
+# 缓冲托盘识别参数
+buffer_pallet:
+  hsv_yellow_lower: [5, 97, 0]   # HSV黄色下限
+  hsv_yellow_upper: [43, 255, 255]   # HSV黄色上限
+  bracket_length: 180                # 支架长度（mm）
+  bracket_width: 30                  # 支架宽度（mm）
+  bracket_distance: 860              # 支架中心距（mm）
+  length_tolerance: 50               # 长度容差（mm）
+  width_tolerance: 30                # 宽度容差（mm）
+  distance_tolerance: 40             # 中心距容差（mm）
+
+# 缓存托盘隔板间距识别参数（按上下分组）
+partition_gap:
+  canny_threshold_low: 50            # Canny边缘检测下限阈值
+  canny_threshold_high: 150          # Canny边缘检测上限阈值
+  board_area_min: 500                # 隔板最小面积（像素）
+  board_area_max: 10000              # 隔板最大面积（像素）
+  min_valid_points: 50               # 最小有效像素数
+  min_boards_per_group: 2            # 每组最小隔板数
+  max_boards_per_group: 2           # 每组最大隔板数
+  expected_gap: 860                  # 预期间距（mm）
+  gap_tolerance: 100                 # 间距容差（mm）
+
+# 放置位置识别参数
+placement:
+  block_size: 10                     # 区块大小（mm），可以是10或20
+  percentile_min: 10                 # 深度分位数下限（%）
+  percentile_max: 20                 # 深度分位数上限（%）
+  max_height_ratio: 0.9              # 最大高度比例
+  min_valid_points: 10               # 每个区块最小有效点数
+  roll_diameter: 250                 # 布捆直径（mm），用于计算连续区块数量
+  height_threshold: 1200             # 托盘已满高度阈值（mm）
+
+# 成品放置位置识别参数
+finished_placement:
+  x_min: -1050                       # X轴最小值（mm）
+  x_max: 1050                        # X轴最大值（mm）
+  y_min: -600                        # Y轴最小值（mm）
+  y_max: 600                         # Y轴最大值（mm）
+  z_min: 1000                        # Z轴最小值（mm）
+  z_max: 2300                        # Z轴最大值（mm）
+
+# 抓取参数
+grab:
+  max_empty_depth: 1900            # 最大空槽深度（mm）需要根据识别高度修改，距离为相机到托盘底部的距离-80mm
+  min_roi_diameter: 200              # 最小ROI直径（mm）
+  diameter_tolerance: 30             # 直径容差（mm）
+  conveyor_depth_offset: 0           # 流水线深度偏移
+
+# 深度范围设置
+depth_ranges:
+  finished_pallet: [1100, 1300]       # 成品托盘深度范围（mm）
+  buffer_pallet: [750, 850]         # 缓冲托盘深度范围（mm）
+  partition_gap: [750, 850]         # 缓存托盘隔板间距深度范围（mm）
+  placement: [1000, 2300]             # 放置位置深度范围（mm）
+  buffer_grab: [600, 2000]           # 缓冲抓取深度范围（mm）
+  conveyor_grab: [600, 2000]         # 传送带抓取深度范围（mm）
+
+# 故障阈值
+fault_thresholds:
+  finished_pallet_full: 200          # 成品托盘已满阈值（mm）
+  buffer_pallet_full: 200            # 缓冲托盘已满阈值（mm）

@@ -1,0 +1,87 @@
+﻿# 机器人信息
+Information:
+  hardwareversion: '1.0'
+  softwareversion: '1.0.0'
+
+
+# RCS
+RcstcpServer:
+  #host: 192.168.31.
+  host: 192.168.50.153
+  #host: 127.0.0.1
+  #host: 192.168.4.4
+  #port: 9760
+  port: 23311
+  heartbeat: 3
+
+servers:
+  status:
+    host: "0.0.0.0"  # 状态服务器监听地址
+    port: 23310      # 状态服务器端口
+  control:
+    host: "0.0.0.0"  # 控制服务器监听地址
+    port: 23311      # 控制服务器端口
+
+# ==============================================================================
+# 下位机通讯配置 (Device Network Config)
+# ==============================================================================
+
+# PLC (Modbus TCP)
+PLCServer:
+  host: 192.168.10.8       # [现场需修改] PLC IP地址
+  port: 502             # Modbus 默认端口
+
+# 卷膜机 (Film Machine - Modbus TCP)
+FilmMachine:
+  host: 192.168.10.11       # [现场需修改] 卷膜机 IP
+  port: 502
+
+# 打印机中间件 (Printer Middleware - HTTP/Socket)
+PrinterServer:
+  host: 127.0.0.1       # [现场需修改] 打印机服务所在电脑 IP
+  port: 5144            # 服务端口
+
+# 上位机
+tcpServer:
+  #host: 192.168.3.255
+  host: 127.0.0.1
+  #host: 192.168.4.4
+  #port: 9760
+  port: 3001
+  heartbeat: 3
+
+# 机械手
+SCARAServer:
+  #host: 127.0.0.1
+  #匠心
+  #host: 192.168.3.155
+  #众鑫
+  host: 192.168.4.4
+  #host: 192.168.1.146
+  port: 9760
+  #port: 8080
+  #port: 502
+  speed: 50
+
+DEBUG: 1
+# 机械臂配置
+robot:
+  ip: "192.168.4.4"  # 机械臂IP地址
+  port: 9760              # 机械臂端口
+
+# 视觉模块配置
+visual:
+  ip: "127.0.0.1"  # 视觉模块IP地址
+  port: 3001        # 视觉模块端口
+
+
+Palletiz:
+  RealSenseX: [0,-48,99,209]
+  RealSenseY: [0,-53,-80,20]
+  Dx: [0,-145,80,140]
+  Dy: [0,-95,-100,50]
+  dx: [-11,-19,-20,2,0]
+
+
+
+
